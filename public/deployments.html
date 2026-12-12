@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deployments · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div class="table-card" id="deployments-card" hidden>
+          <div class="table-scroll">
+            <table class="data" id="deployments-table">
+              <thead>
+                <tr>
+                  <th>Service</th><th>Group</th><th>Status</th><th>Version</th><th>Git Commit</th>
+                  <th>Build Time</th><th>Last Start</th><th>Environment</th><th>Active Profiles</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-note">Data from each service's /actuator/info (and /actuator/env for profiles).</div>
+        </div>
+
+        <section class="section" id="events-section" hidden>
+          <div class="section-head">
+            <h2>Restarts &amp; Deploys</h2>
+            <span class="section-hint">detected from each JVM's start time; a deploy is a restart with a new build</span>
+            <span class="spacer"></span>
+            <select class="select" id="events-range" aria-label="Time range">
+              <option value="24h">Last 24 hours</option>
+              <option value="7d" selected>Last 7 days</option>
+              <option value="30d">Last 30 days</option>
+            </select>
+          </div>
+          <div class="table-card">
+            <div class="table-scroll bounded">
+              <table class="data" id="events-table">
+                <thead>
+                  <tr><th>When</th><th>Service</th><th>Group</th><th>Kind</th><th>Version</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="table-note">
+              The same events are drawn as dashed lines on the charts, and alerts that open within
+              DEPLOY_CORRELATION_MINUTES of one name it.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/deployments.js"></script>
+</body>
+</html>

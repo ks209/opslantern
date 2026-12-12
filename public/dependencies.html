@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dependencies · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div id="dependencies" hidden>
+          <div class="tiles" id="dep-tiles"></div>
+
+          <section class="section" id="dep-down-section" hidden>
+            <h2>Down Now</h2>
+            <div id="dep-down-list"></div>
+          </section>
+
+          <section class="section">
+            <h2>By Dependency Type</h2>
+            <div class="cards-grid" id="dep-types"></div>
+          </section>
+
+          <section class="section">
+            <h2>All Components</h2>
+            <div class="toolbar">
+              <input class="input" id="dep-filter" type="search" placeholder="Filter by service or dependency…">
+              <span class="table-note" id="dep-meta" style="padding:0"></span>
+            </div>
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data" id="dep-table">
+                  <thead>
+                    <tr>
+                      <th>Service</th><th>Dependency</th><th>State</th><th>Detail</th><th>Since</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="table-note" id="dep-note"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dependencies.js"></script>
+</body>
+</html>

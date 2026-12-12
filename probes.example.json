@@ -1,0 +1,26 @@
+[
+  {
+    "name": "KYC health via LB",
+    "url": "https://pay.example.com/kyc/actuator/health",
+    "method": "GET",
+    "expectStatus": [200],
+    "expectBody": "\"status\":\"UP\"",
+    "service": "kyc"
+  },
+  {
+    "name": "Inventory health via LB",
+    "url": "https://inventory.example.com/inventory/actuator/health",
+    "method": "GET",
+    "expectStatus": [200],
+    "expectBody": "\"status\":\"UP\"",
+    "service": "inventory"
+  },
+  {
+    "name": "Orders endpoint reachable",
+    "url": "https://api.example.com/orders/actuator/info",
+    "method": "GET",
+    "expectStatus": [200, 401, 403],
+    "service": "orders",
+    "timeoutMs": 15000
+  }
+]

@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Runtime data (SQLite alert history lives here)
+data/
+
+# Secrets
+.env
+
+# Logs
+*.log
+logs/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Your real service list and probe URLs - copy the *.example.json files
+services.json
+probes.json
+
+# npm run build:portable
+dist/
+
+# Backups written by the Endpoints page
+*.json.bak
+*.json.tmp
+
+# Local Claude Code settings
+.claude/

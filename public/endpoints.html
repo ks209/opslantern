@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endpoints · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div id="endpoints" hidden>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="services" role="tab" type="button">
+              Services <span class="tab-count" id="services-count">0</span>
+            </button>
+            <button class="tab" data-tab="probes" role="tab" type="button">
+              Probes <span class="tab-count" id="probes-count">0</span>
+            </button>
+          </div>
+
+          <section class="tab-panel" data-panel="services">
+            <div class="table-card">
+              <div class="card-bar">
+                <h3>Spring Boot services</h3>
+                <span class="spacer"></span>
+                <button class="btn btn-sm btn-primary" id="services-add" type="button">+ Add service</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data" id="services-table">
+                  <thead><tr><th>Name</th><th>State</th><th>URL</th><th>Group</th><th>Environment</th><th data-nosort></th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div id="services-empty" hidden></div>
+              <div class="table-note" id="services-note"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-panel="probes" hidden>
+            <div class="table-card">
+              <div class="card-bar">
+                <h3>Endpoint probes</h3>
+                <span class="spacer"></span>
+                <button class="btn btn-sm btn-primary" id="probes-add" type="button">+ Add probe</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data" id="probes-table">
+                  <thead><tr><th>Name</th><th>Request</th><th>Expects</th><th>Service</th><th data-nosort></th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div id="probes-empty" hidden></div>
+              <div class="table-note" id="probes-note"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/endpoints.js"></script>
+</body>
+</html>

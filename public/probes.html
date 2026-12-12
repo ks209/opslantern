@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endpoint Probes · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div id="probes" hidden>
+          <div class="tiles" id="probe-tiles"></div>
+
+          <div class="toolbar">
+            <button class="btn btn-sm btn-primary" id="probe-run-btn" type="button">Run now</button>
+            <span class="table-note" id="probe-meta" style="padding:0"></span>
+          </div>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data" id="probe-table">
+                <thead>
+                  <tr>
+                    <th>Probe</th><th>State</th><th>HTTP</th><th>DNS</th><th>TCP</th><th>TLS</th>
+                    <th>Server Wait</th><th>Total</th><th>Recent</th><th>Checked</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="table-note" id="probe-note"></div>
+          </div>
+
+          <div class="empty" id="probe-empty" hidden></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/probes.js"></script>
+</body>
+</html>

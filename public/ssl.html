@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSL &amp; Domains · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div id="ssl" hidden>
+          <div class="tiles" id="ssl-tiles"></div>
+
+          <section class="section">
+            <h2>Expiring Soonest</h2>
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data" id="expiring-table">
+                  <thead>
+                    <tr>
+                      <th>Thing</th><th>Type</th><th>Urgency</th><th>Days Left</th><th>Expires</th>
+                      <th>Impact</th><th>Detail</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="table-note" id="expiring-note"></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>TLS Certificates</h2>
+            <div class="toolbar">
+              <button class="btn btn-sm btn-primary" id="ssl-check-btn" type="button">Check now</button>
+              <span class="table-note" id="ssl-meta" style="padding:0"></span>
+            </div>
+
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data" id="ssl-table">
+                  <thead>
+                    <tr>
+                      <th>Host</th><th>State</th><th>Days Left</th><th>Expires</th><th>Issuer</th>
+                      <th>Names Covered</th><th>Services</th><th>TLS</th><th>Checked</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="table-note" id="ssl-note"></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Domain Registration</h2>
+            <div class="toolbar">
+              <button class="btn btn-sm" id="domain-check-btn" type="button">Check now</button>
+              <span class="table-note" id="domain-meta" style="padding:0"></span>
+            </div>
+
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data" id="domain-table">
+                  <thead>
+                    <tr>
+                      <th>Domain</th><th>State</th><th>Days Left</th><th>Expires</th><th>Registrar</th>
+                      <th>Registry Status</th><th>Nameservers</th><th>Depends On It</th><th>Checked</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="table-note" id="domain-note"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/ssl.js"></script>
+</body>
+</html>

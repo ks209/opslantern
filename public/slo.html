@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLOs · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+
+        <div class="toolbar">
+          <div class="segmented" role="group" aria-label="Window" id="window-picker">
+            <button type="button" data-window="24h">24 hours</button>
+            <button type="button" data-window="7d">7 days</button>
+            <button type="button" data-window="30d">30 days</button>
+          </div>
+          <span class="spacer"></span>
+          <span class="section-hint" id="slo-meta"></span>
+        </div>
+
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div id="slo" hidden>
+          <div class="tiles" id="slo-tiles"></div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>By Group</h2>
+              <span class="section-hint">time-weighted across the group's services</span>
+            </div>
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data" id="groups-table">
+                  <thead>
+                    <tr>
+                      <th>Group</th>
+                      <th class="num">Services</th>
+                      <th class="num">Availability</th>
+                      <th>Error budget left</th>
+                      <th class="num">Downtime</th>
+                      <th class="num">Outages</th>
+                      <th>Worst service</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>By Service</h2>
+              <span class="section-hint">worst first</span>
+            </div>
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="data" id="services-table">
+                  <thead>
+                    <tr>
+                      <th>Service</th>
+                      <th>Group</th>
+                      <th class="num">Availability</th>
+                      <th>Error budget left</th>
+                      <th class="num">Downtime</th>
+                      <th class="num">Outages</th>
+                      <th class="num">Request success</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="table-note" id="slo-note"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/slo.js"></script>
+</body>
+</html>

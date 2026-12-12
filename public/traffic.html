@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Traffic · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div id="traffic" hidden>
+          <div class="tiles" id="tiles"></div>
+
+          <div class="toolbar">
+            <div class="picker" id="picker">
+              <button class="btn" id="picker-btn" type="button">Services ▾</button>
+              <div class="picker-panel" id="picker-panel" hidden>
+                <div class="picker-head">
+                  <button class="chip" type="button" data-preset="top10">Top 10 by RPS</button>
+                  <button class="chip" type="button" data-preset="all">All</button>
+                  <button class="chip" type="button" data-preset="none">None</button>
+                </div>
+                <div class="picker-head">
+                  <input class="input" id="picker-search" type="search" placeholder="Filter services…" style="width:100%">
+                </div>
+                <div class="picker-list" id="picker-list"></div>
+              </div>
+            </div>
+            <div id="range-picker" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+            <span style="color:var(--muted);font-size:12.5px">
+              Charts show the selected services — click a line to open that service.
+            </span>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card"><h3>Requests Per Second</h3><div class="chart-wrap"><canvas id="chart-rps"></canvas></div></div>
+            <div class="chart-card"><h3>Error Rate (%)</h3><div class="chart-wrap"><canvas id="chart-errors"></canvas></div></div>
+            <div class="chart-card"><h3>Average Response Time</h3><div class="chart-wrap"><canvas id="chart-latency"></canvas></div></div>
+          </div>
+
+          <div class="table-card">
+            <h3>Per-Service Traffic</h3>
+            <div class="table-scroll">
+              <table class="data" id="traffic-table">
+                <thead>
+                  <tr>
+                    <th>Service</th><th>Status</th>
+                    <th class="num">RPS</th><th class="num">Error %</th>
+                    <th class="num">Avg</th><th class="num">P95</th><th class="num">P99</th>
+                    <th class="num">Total Requests</th><th class="num">Total Errors</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/traffic.js"></script>
+</body>
+</html>

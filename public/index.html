@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+
+        <div class="tiles" id="fleet-tiles"></div>
+
+        <div class="charts-grid" id="fleet-charts">
+          <div class="chart-card">
+            <h3>Overall Throughput <span class="chart-unit">requests / second</span></h3>
+            <div class="chart-wrap compact"><canvas id="chart-fleet-rps"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Overall Error Rate <span class="chart-unit">% of requests</span></h3>
+            <div class="chart-wrap compact"><canvas id="chart-fleet-err"></canvas></div>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Services</h2>
+            <span class="section-hint" id="result-count"></span>
+            <span class="spacer"></span>
+            <div class="segmented" role="group" aria-label="Layout">
+              <button type="button" data-view="table" id="view-table">Table</button>
+              <button type="button" data-view="cards" id="view-cards">Cards</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-field">
+              <input class="input" id="search" type="search" placeholder="Filter services or groups…" aria-label="Filter services or groups">
+            </label>
+            <div id="status-chips" role="group" aria-label="Filter by status"></div>
+            <span class="spacer"></span>
+            <select class="select" id="grouping" aria-label="Group services">
+              <option value="group">Grouped</option>
+              <option value="none">Not grouped</option>
+            </select>
+            <select class="select" id="sort" aria-label="Sort services">
+              <option value="status">Sort: problems first</option>
+              <option value="name">Sort: name</option>
+              <option value="rps">Sort: request rate</option>
+              <option value="cpu">Sort: CPU</option>
+              <option value="heap">Sort: heap %</option>
+              <option value="errorRate">Sort: error rate</option>
+            </select>
+          </div>
+
+          <div class="table-card" id="table-view">
+            <div class="table-scroll">
+              <table class="data" id="services-table">
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th class="num">CPU</th>
+                    <th class="num">Heap</th>
+                    <th class="num">Threads</th>
+                    <th class="num">Req/s</th>
+                    <th class="num">Errors</th>
+                    <th class="num">Avg</th>
+                    <th class="num">p99</th>
+                    <th class="num">DB pool</th>
+                    <th>Last poll</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="table-note" id="table-note"></div>
+          </div>
+
+          <div class="cards-grid" id="cards" hidden></div>
+          <div id="empty" hidden></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

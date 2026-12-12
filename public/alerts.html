@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alerts · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div id="alerts" hidden>
+          <div class="tiles" id="alert-tiles"></div>
+
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="active" role="tab" type="button">
+              Active <span class="tab-count" id="active-count">0</span>
+            </button>
+            <button class="tab" data-tab="history" role="tab" type="button">History</button>
+            <button class="tab" data-tab="rules" role="tab" type="button">
+              Rules <span class="tab-count" id="rule-count">0</span>
+            </button>
+            <button class="tab" data-tab="ops" role="tab" type="button">
+              Mutes &amp; Activity <span class="tab-count" id="mute-count">0</span>
+            </button>
+          </div>
+
+          <!-- Active ------------------------------------------------------ -->
+          <section class="tab-panel" data-panel="active">
+            <div class="toolbar">
+              <div id="severity-chips" role="group" aria-label="Filter by severity"></div>
+              <span class="spacer"></span>
+              <button class="btn btn-sm" id="digest-btn" type="button"
+                      title="Post the daily ops digest to Google Chat now">Send digest to Chat</button>
+            </div>
+            <div id="active-list"></div>
+
+            <div class="section-head" style="margin-top:var(--sp-6)">
+              <h2>Recently Resolved</h2>
+              <span class="section-hint">last 10</span>
+            </div>
+            <div id="resolved-list"></div>
+          </section>
+
+          <!-- History ----------------------------------------------------- -->
+          <section class="tab-panel" data-panel="history" hidden>
+            <div class="table-card">
+              <div class="table-scroll bounded">
+                <table class="data" id="history-table">
+                  <thead>
+                    <tr>
+                      <th>Severity</th><th>Rule</th><th>Target</th><th>Message</th>
+                      <th>Started</th><th>Resolved</th><th>Duration</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="table-note" id="history-note"></div>
+            </div>
+          </section>
+
+          <!-- Rules ------------------------------------------------------- -->
+          <section class="tab-panel" data-panel="rules" hidden>
+            <div class="table-card">
+              <div class="card-bar">
+                <h3>Alert Rules</h3>
+                <span class="spacer"></span>
+                <button class="btn btn-sm btn-primary" id="add-rule-btn" type="button">+ Add rule</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data rules-editor" id="rules-table">
+                  <thead>
+                    <tr>
+                      <th data-nosort>On</th><th data-nosort>Name</th><th data-nosort>Metric</th>
+                      <th data-nosort>Op</th><th data-nosort>Value</th><th data-nosort>Severity</th>
+                      <th data-nosort></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="table-note">
+                Changes apply on the next poll (~30s) — no restart needed. Disabling or deleting a rule
+                resolves its active alerts. Open/resolve events are pushed to Google Chat when
+                GCHAT_WEBHOOK_URL is set in .env. SSL, probe, domain and dependency rules are evaluated
+                per host / probe / domain / component rather than per service.
+              </div>
+            </div>
+          </section>
+
+          <!-- Mutes & activity -------------------------------------------- -->
+          <section class="tab-panel" data-panel="ops" hidden>
+            <section class="section">
+              <div class="section-head">
+                <h2>Mute Windows</h2>
+                <span class="section-hint">alerts still open and resolve — only Chat messages stop. Schedule one ahead for planned maintenance.</span>
+              </div>
+              <div class="toolbar">
+                <input class="input" id="mute-scope" type="text" list="mute-scope-options" autocomplete="off"
+                       placeholder="service, group:name, alert id, or *" style="flex:0 1 280px"
+                       aria-describedby="mute-preview">
+                <datalist id="mute-scope-options"></datalist>
+                <select class="select" id="mute-duration">
+                  <option value="15">15 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="60" selected>1 hour</option>
+                  <option value="240">4 hours</option>
+                  <option value="480">8 hours</option>
+                  <option value="1440">24 hours</option>
+                </select>
+                <select class="select" id="mute-start" aria-label="When the mute starts">
+                  <option value="now" selected>starting now</option>
+                  <option value="later">scheduled…</option>
+                </select>
+                <input class="input" id="mute-start-at" type="datetime-local" aria-label="Maintenance window start" hidden>
+                <input class="input" id="mute-reason" type="text" placeholder="reason (optional)" style="flex:0 1 220px">
+                <button class="btn btn-sm btn-primary" id="mute-add-btn" type="button">Mute</button>
+              </div>
+              <div class="mute-preview" id="mute-preview" aria-live="polite"></div>
+              <div id="mute-list"></div>
+              <div id="revert-list"></div>
+            </section>
+
+            <section class="section">
+              <h2>Recent Activity</h2>
+              <div class="table-card">
+                <div class="table-scroll bounded">
+                  <table class="data" id="audit-table">
+                    <thead>
+                      <tr><th>When</th><th>Who</th><th>From</th><th>Action</th><th>Target</th><th>Detail</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="table-note">
+                  Logger changes, acknowledgements and mutes — from the web UI and from Google Chat.
+                </div>
+              </div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/alerts.js"></script>
+</body>
+</html>

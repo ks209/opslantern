@@ -1,0 +1,28 @@
+{
+  "name": "opslantern",
+  "version": "1.0.0",
+  "description": "Self-hosted operations dashboard for Spring Boot microservices, built on their Actuator endpoints",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "demo": "node scripts/demo.js",
+    "build:portable": "node scripts/build-portable.js",
+    "setup": "node scripts/setup.js",
+    "hash-password": "node scripts/hash-password.js",
+    "mock": "node scripts/mock-service.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.10.0",
+    "chart.js": "^4.4.9",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

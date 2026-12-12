@@ -1,0 +1,178 @@
+[
+  {
+    "id": "service-down",
+    "name": "Service DOWN",
+    "metric": "status",
+    "operator": "==",
+    "value": "DOWN",
+    "severity": "critical"
+  },
+  {
+    "id": "heap-above-90",
+    "name": "Heap > 90%",
+    "metric": "heapPercent",
+    "operator": ">",
+    "value": 90,
+    "severity": "serious"
+  },
+  {
+    "id": "cpu-above-90",
+    "name": "CPU > 90%",
+    "metric": "cpuPercent",
+    "operator": ">",
+    "value": 90,
+    "severity": "serious"
+  },
+  {
+    "id": "disk-above-90",
+    "name": "Disk > 90%",
+    "metric": "diskPercent",
+    "operator": ">",
+    "value": 90,
+    "severity": "serious"
+  },
+  {
+    "id": "error-rate-above-10",
+    "name": "Error Rate > 10%",
+    "metric": "errorRate",
+    "operator": ">",
+    "value": 10,
+    "severity": "warning"
+  },
+  {
+    "id": "threads-above-500",
+    "name": "Thread Count > 500",
+    "metric": "threadCount",
+    "operator": ">",
+    "value": 500,
+    "severity": "warning"
+  },
+  {
+    "id": "db-pool-pending",
+    "name": "DB Pool Pending > 2",
+    "metric": "hikariPending",
+    "operator": ">",
+    "value": 2,
+    "severity": "warning"
+  },
+  {
+    "id": "db-pool-usage",
+    "name": "DB Pool Usage > 90%",
+    "metric": "hikariUsagePercent",
+    "operator": ">",
+    "value": 90,
+    "severity": "warning"
+  },
+  {
+    "id": "gc-overhead",
+    "name": "GC Overhead > 10%",
+    "metric": "gcOverheadPercent",
+    "operator": ">",
+    "value": 10,
+    "severity": "warning"
+  },
+  {
+    "id": "log-error-spike",
+    "name": "Log Errors > 30/min",
+    "metric": "logErrorsPerMin",
+    "operator": ">",
+    "value": 30,
+    "severity": "warning"
+  },
+  {
+    "id": "slow-responses",
+    "name": "Avg Response > 1s",
+    "metric": "avgMs",
+    "operator": ">",
+    "value": 1000,
+    "severity": "warning"
+  },
+  {
+    "id": "service-restarted",
+    "name": "Service Restarted",
+    "metric": "uptimeSec",
+    "operator": "<",
+    "value": 300,
+    "severity": "warning"
+  },
+  {
+    "id": "ssl-expiry-21d",
+    "name": "SSL Cert Expires < 21d",
+    "metric": "sslDaysLeft",
+    "operator": "<",
+    "value": 21,
+    "severity": "warning"
+  },
+  {
+    "id": "ssl-expiry-14d",
+    "name": "SSL Cert Expires < 14d",
+    "metric": "sslDaysLeft",
+    "operator": "<",
+    "value": 14,
+    "severity": "serious"
+  },
+  {
+    "id": "ssl-expiry-7d",
+    "name": "SSL Cert Expires < 7d",
+    "metric": "sslDaysLeft",
+    "operator": "<",
+    "value": 7,
+    "severity": "critical"
+  },
+  {
+    "id": "ssl-untrusted",
+    "name": "SSL Cert Not Trusted",
+    "metric": "sslTrusted",
+    "operator": "==",
+    "value": 0,
+    "severity": "critical"
+  },
+  {
+    "id": "probe-failed",
+    "name": "Endpoint Probe Failing",
+    "metric": "probeOk",
+    "operator": "==",
+    "value": 0,
+    "severity": "critical"
+  },
+  {
+    "id": "probe-slow-3s",
+    "name": "Endpoint Probe > 3s",
+    "metric": "probeMs",
+    "operator": ">",
+    "value": 3000,
+    "severity": "warning"
+  },
+  {
+    "id": "domain-expiry-60d",
+    "name": "Domain Expires < 60d",
+    "metric": "domainDaysLeft",
+    "operator": "<",
+    "value": 60,
+    "severity": "warning"
+  },
+  {
+    "id": "domain-expiry-30d",
+    "name": "Domain Expires < 30d",
+    "metric": "domainDaysLeft",
+    "operator": "<",
+    "value": 30,
+    "severity": "serious"
+  },
+  {
+    "id": "domain-expiry-14d",
+    "name": "Domain Expires < 14d",
+    "metric": "domainDaysLeft",
+    "operator": "<",
+    "value": 14,
+    "severity": "critical"
+  },
+  {
+    "id": "dependency-down",
+    "name": "Dependency DOWN",
+    "metric": "componentUp",
+    "operator": "==",
+    "value": 0,
+    "severity": "serious"
+  }
+]

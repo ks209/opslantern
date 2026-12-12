@@ -1,0 +1,27 @@
+# Build context hygiene: keep secrets, local state and host-built binaries out
+# of the image. node_modules especially - better-sqlite3 compiles per platform,
+# and a Windows build would break the Linux container.
+node_modules/
+data/
+dist/
+.env
+.env.*
+!.env.example
+
+.git/
+.gitignore
+.claude/
+
+*.log
+logs/
+npm-debug.log*
+
+.DS_Store
+Thumbs.db
+
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.*.yml
+README.md
+CLAUDE.md

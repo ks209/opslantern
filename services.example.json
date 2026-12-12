@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Order Service",
+    "url": "http://localhost:8080",
+    "environment": "production",
+    "group": "Commerce"
+  },
+  {
+    "name": "Wallet Service",
+    "url": "http://localhost:8081",
+    "environment": "production",
+    "group": "Payments"
+  }
+]

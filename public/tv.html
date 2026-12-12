@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Mode · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    /* Wall displays run dark regardless of the browser preference. */
+    document.documentElement.dataset.theme = 'dark';
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="tv-body">
+  <header class="tv-header">
+    <div class="tv-brand"><img class="brand-logo" src="/img/logo-small.svg" alt="">OpsLantern</div>
+    <div class="tv-summary" id="tv-summary"></div>
+    <div class="tv-header-right">
+      <span class="tv-clock num" id="tv-clock"></span>
+      <button class="btn btn-sm" id="tv-fullscreen" type="button" title="Toggle fullscreen">⛶</button>
+      <a class="btn btn-sm" href="/" title="Back to the dashboard">Exit</a>
+    </div>
+  </header>
+
+  <div class="banner" id="error-banner" style="margin:12px 20px 0"></div>
+
+  <main class="tv-grid" id="tv-grid"></main>
+
+  <footer class="tv-ticker" id="tv-ticker"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Detail · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+        <div id="page-loading"><div class="spinner"></div></div>
+
+        <div id="detail" hidden>
+          <div class="detail-header">
+            <h2 id="svc-name"></h2>
+            <span id="svc-badge"></span>
+            <span class="meta" id="svc-meta"></span>
+            <span class="spacer"></span>
+            <a class="btn btn-sm" id="svc-loggers-link" href="/loggers.html">Loggers</a>
+            <a class="btn btn-sm" href="/">&larr; All services</a>
+          </div>
+
+          <div class="tiles" id="tiles"></div>
+
+          <div class="tabs" role="tablist">
+            <button class="tab" data-tab="overview" role="tab" type="button">Overview</button>
+            <button class="tab" data-tab="jvm" role="tab" type="button">JVM &amp; Memory</button>
+            <button class="tab" data-tab="http" role="tab" type="button">HTTP</button>
+            <button class="tab" data-tab="database" role="tab" type="button">Database</button>
+            <button class="tab" data-tab="health" role="tab" type="button">Health</button>
+            <button class="tab" data-tab="diagnostics" role="tab" type="button">Diagnostics</button>
+          </div>
+
+          <div class="toolbar">
+            <span class="toolbar-label">Chart range</span>
+            <div id="range-picker" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+            <span class="spacer"></span>
+            <span class="toolbar-label">Live reads the poller's in-memory buffer; longer ranges come from stored history.</span>
+          </div>
+
+          <!-- Overview ---------------------------------------------------- -->
+          <section class="tab-panel" data-panel="overview">
+            <div class="charts-grid">
+              <div class="chart-card"><h3>CPU Usage <span class="chart-unit">% of one core</span></h3>
+                <div class="chart-wrap"><canvas id="chart-cpu"></canvas></div></div>
+              <div class="chart-card"><h3>Requests <span class="chart-unit">per second</span></h3>
+                <div class="chart-wrap"><canvas id="chart-rps"></canvas></div></div>
+            </div>
+            <div class="charts-grid">
+              <section class="card">
+                <h3 style="font-size:var(--fs-md);margin-bottom:var(--sp-3)">Application</h3>
+                <dl class="kv-list" id="app-box"></dl>
+              </section>
+              <section class="card">
+                <h3 style="font-size:var(--fs-md);margin-bottom:var(--sp-3)">System</h3>
+                <dl class="kv-list" id="system-box"></dl>
+              </section>
+            </div>
+          </section>
+
+          <!-- JVM --------------------------------------------------------- -->
+          <section class="tab-panel" data-panel="jvm" hidden>
+            <div class="charts-grid">
+              <div class="chart-card"><h3>Memory Usage <span class="chart-unit">bytes</span></h3>
+                <div class="chart-wrap"><canvas id="chart-mem"></canvas></div></div>
+              <div class="chart-card"><h3>Heap Usage <span class="chart-unit">% of max</span></h3>
+                <div class="chart-wrap"><canvas id="chart-heap"></canvas></div></div>
+              <div class="chart-card"><h3>Threads <span class="chart-unit">live</span></h3>
+                <div class="chart-wrap"><canvas id="chart-threads"></canvas></div></div>
+            </div>
+            <section class="card">
+              <h3 style="font-size:var(--fs-md);margin-bottom:var(--sp-3)">JVM &amp; Garbage Collection</h3>
+              <dl class="kv-list" id="jvm-box"></dl>
+            </section>
+          </section>
+
+          <!-- HTTP -------------------------------------------------------- -->
+          <section class="tab-panel" data-panel="http" hidden>
+            <div class="table-card">
+              <div class="card-bar">
+                <h3>Top Endpoints</h3>
+                <span class="spacer"></span>
+                <a class="btn btn-sm" href="/leaderboard.html">Leaderboard (all services)</a>
+              </div>
+              <div class="table-scroll bounded">
+                <table class="data" id="endpoints-table">
+                  <thead>
+                    <tr><th>Endpoint</th><th class="num">Requests</th><th class="num">Avg</th><th class="num">Max</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="table-note" id="endpoints-note"></div>
+            </div>
+          </section>
+
+          <!-- Database ---------------------------------------------------- -->
+          <section class="tab-panel" data-panel="database" hidden>
+            <div class="charts-grid">
+              <div class="chart-card"><h3>Connection Pool <span class="chart-unit">HikariCP connections</span></h3>
+                <div class="chart-wrap"><canvas id="chart-pool"></canvas></div></div>
+              <section class="card">
+                <h3 style="font-size:var(--fs-md);margin-bottom:var(--sp-3)">Pool Detail</h3>
+                <dl class="kv-list" id="pool-box"></dl>
+              </section>
+            </div>
+          </section>
+
+          <!-- Health ------------------------------------------------------ -->
+          <section class="tab-panel" data-panel="health" hidden>
+            <div class="section-head">
+              <h2>Health Components</h2>
+              <span class="spacer"></span>
+              <a class="btn btn-sm" href="/dependencies.html">All dependencies</a>
+            </div>
+            <div id="health-box"></div>
+          </section>
+
+          <!-- Diagnostics ------------------------------------------------- -->
+          <section class="tab-panel" data-panel="diagnostics" hidden>
+            <div class="table-card" id="threads-card">
+              <div class="card-bar">
+                <h3>Thread Dump</h3>
+                <button class="btn btn-sm btn-primary" id="dump-btn" type="button">Take thread dump</button>
+                <input class="input" id="dump-search" type="search"
+                       placeholder="Filter by thread name or stack frame…"
+                       style="flex:1 1 240px;max-width:340px;display:none">
+                <select class="select" id="dump-state" style="display:none">
+                  <option value="">All states</option>
+                </select>
+                <span class="spacer"></span>
+                <span class="toolbar-label" id="dump-meta"></span>
+              </div>
+              <div id="dump-summary" style="padding:var(--sp-3) var(--sp-4) 0"></div>
+              <div id="dump-list" class="dump-list"></div>
+            </div>
+            <div class="table-note">
+              A thread dump is taken on demand and never polled. It exposes JVM internals, so treat it
+              as sensitive.
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/service.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loggers · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+
+        <div class="toolbar">
+          <select class="select" id="service-select" aria-label="Service"></select>
+          <input class="input" id="logger-search" type="search" placeholder="Search loggers (e.g. org.springframework)…" aria-label="Search loggers">
+          <label style="display:flex;align-items:center;gap:6px;color:var(--text-2);font-size:13px">
+            <input type="checkbox" id="configured-only"> configured only
+          </label>
+          <button class="btn" id="reload-btn" type="button">Reload</button>
+        </div>
+
+        <div id="page-loading"></div>
+
+        <div class="table-card" id="loggers-card" hidden>
+          <div class="table-scroll">
+            <table class="data" id="loggers-table">
+              <thead>
+                <tr><th>Logger</th><th>Effective</th><th data-nosort>Set level</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-note" id="loggers-note"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/loggers.js"></script>
+</body>
+</html>

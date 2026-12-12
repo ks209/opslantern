@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    /* Apply theme before first paint to avoid a flash */
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+  <form class="login-card" id="login-form" autocomplete="on">
+    <h1><img class="brand-logo" src="/img/logo-small.svg" alt="">OpsLantern</h1>
+    <p class="sub">Microservices operations &amp; monitoring</p>
+
+    <label for="username">Username</label>
+    <input class="input" id="username" name="username" type="text" autocomplete="username" required autofocus>
+
+    <label for="password">Password</label>
+    <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+
+    <button class="btn btn-primary" id="login-btn" type="submit">Sign in</button>
+    <div class="login-error" id="login-error"></div>
+  </form>
+
+  <script src="/js/common.js"></script>
+  <script>
+    'use strict';
+    (async () => {
+      /* Already signed in? Go straight to the dashboard. */
+      try {
+        const session = await api('/api/session');
+        if (session.authenticated) window.location.href = '/';
+      } catch { /* backend unreachable - stay on the form */ }
+    })();
+
+    document.getElementById('login-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const btn = document.getElementById('login-btn');
+      const errorBox = document.getElementById('login-error');
+      errorBox.classList.remove('show');
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      try {
+        await api('/api/login', {
+          method: 'POST',
+          body: {
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+          },
+        });
+        window.location.href = '/';
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Leaderboard · OpsLantern</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-small.svg">
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header id="topbar"></header>
+      <main class="content">
+        <div class="banner" id="error-banner"></div>
+
+        <div class="toolbar">
+          <input class="input" id="search" type="search" placeholder="Filter by endpoint or service…" aria-label="Filter endpoints">
+          <span style="color:var(--muted);font-size:12.5px" id="generated-at"></span>
+        </div>
+
+        <div id="page-loading"><div class="spinner"></div><p class="loading-note">Scanning endpoints across all services…</p></div>
+
+        <div class="table-card" id="leaderboard-card" hidden>
+          <div class="table-scroll">
+            <table class="data" id="leaderboard-table">
+              <thead>
+                <tr>
+                  <th class="num">#</th>
+                  <th>Endpoint</th>
+                  <th>Service</th>
+                  <th class="num">Total Requests</th>
+                  <th class="num">Req/min</th>
+                  <th class="num">Avg</th>
+                  <th class="num">Max</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-note" id="leaderboard-note"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+services:
+  dashboard:
+    build: .
+    image: ops-dashboard:latest
+    container_name: ops-dashboard
+    restart: unless-stopped
+    # Reap zombie processes and pass SIGTERM through, so the poller, janitor
+    # and database close cleanly on `docker compose down`.
+    init: true
+
+    env_file:
+      - .env
+
+    environment:
+      # Inside the container the app always listens on 3000; the host port is
+      # set under `ports` below.
+      PORT: 3000
+      # The daily digest fires at DIGEST_TIME in SERVER-LOCAL time, and
+      # containers default to UTC - without this, 05:00 would mean 10:30 IST.
+      TZ: ${TZ:-Asia/Kolkata}
+      # Keep SQLite on the mounted volume, not inside the container layer.
+      DB_FILE: /app/data/dashboard.db
+
+    ports:
+      # host:container - 3010 matches where the dashboard already runs.
+      - "3010:3000"
+
+    volumes:
+      # Alert history, metric history and the audit trail must outlive the
+      # container.
+      - ./data:/app/data
+      # Config read at boot. Mounted read-only so a change is a restart, not a
+      # rebuild - and so the container can never rewrite the live service list.
+      - ./services.json:/app/services.json:ro
+      - ./alert-rules.json:/app/alert-rules.json:ro
+      # Uncomment once probes.json exists (copy probes.example.json). Docker
+      # creates a DIRECTORY if you mount a file that is not there yet.
+      # - ./probes.json:/app/probes.json:ro
+
+    # Outbound only: the dashboard polls your services and posts to Google
+    # Chat. Nothing needs to reach in except the port above (and /chat, if you
+    # enable Chat commands).
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
