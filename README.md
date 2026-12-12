@@ -139,3 +139,7 @@ Anything a service doesn't expose simply shows as "—".
 - [Project structure](docs/project-structure.md)
 
 Run the tests with `npm test`.
+
+## Licence
+
+[MIT](LICENSE)

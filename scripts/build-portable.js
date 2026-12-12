@@ -37,7 +37,7 @@ const TARGETS = {
  */
 const INCLUDE = [
   'package.json', 'server.js', 'alert-rules.json', 'services.example.json',
-  'probes.example.json', '.env.example', 'README.md', 'docs', 'src', 'public', 'scripts', 'node_modules',
+  'probes.example.json', '.env.example', 'README.md', 'LICENSE', 'docs', 'src', 'public', 'scripts', 'node_modules',
 ];
 
 /** better-sqlite3's C sources and this machine's binary; the target's own is added later. */
