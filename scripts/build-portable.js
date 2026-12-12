@@ -49,6 +49,8 @@ const SKIP = /[\\/](better-sqlite3[\\/](deps|src|build)|node_modules[\\/]\.bin)(
 const OFFSET_DIGITS = 8;
 
 const fixed = (offset) => String(offset).padStart(OFFSET_DIGITS, '0');
+/** For sh: padded with spaces after it, because macOS tail reads a leading zero as octal. */
+const fixedForShell = (offset) => String(offset).padEnd(OFFSET_DIGITS);
 
 function windowsHeader(id, offset) {
   const unpack = [
@@ -108,7 +110,7 @@ app="$cache/${id}"
 if [ ! -f "$app/app/scripts/portable.js" ]; then
   echo "Unpacking OpsLantern. This happens only once..."
   tmp="$app.$$"
-  mkdir -p "$tmp" && tail -c +${fixed(offset + 1)} "$self" | tar -xzf - -C "$tmp" && chmod +x "$tmp/node" \\
+  mkdir -p "$tmp" && tail -c +${fixedForShell(offset + 1)} "$self" | tar -xzf - -C "$tmp" && chmod +x "$tmp/node" \\
     && rm -rf "$app" && mv "$tmp" "$app" || { rm -rf "$tmp"; echo "Could not unpack to $app" >&2; exit 1; }
 fi
 OPSLANTERN_HOME="$here" exec "$app/node" "$app/app/scripts/portable.js" "$@"

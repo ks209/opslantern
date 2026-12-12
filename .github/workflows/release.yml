@@ -30,6 +30,7 @@ jobs:
   check:
     needs: build
     strategy:
+      fail-fast: false # show every platform's result, not just the first failure
       matrix:
         include:
           - { os: windows-latest, file: OpsLantern-windows.cmd }

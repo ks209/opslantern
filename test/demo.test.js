@@ -76,4 +76,5 @@ test('the single-file build cannot ship secrets or live config', () => {
     assert.equal(header('abc', 0, 'Linux x86_64').length, header('abc', 12345678, 'Linux x86_64').length);
   }
   assert.ok(!unixHeader('abc', 0, 'Linux x86_64').includes('\r'), 'sh rejects CRLF');
+  assert.match(unixHeader('abc', 888, 'Darwin arm64'), /tail -c \+889 /, 'macOS tail reads 0889 as octal');
 });

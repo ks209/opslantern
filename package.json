@@ -1,6 +1,6 @@
 {
   "name": "opslantern",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Self-hosted operations dashboard for Spring Boot microservices, built on their Actuator endpoints",
   "main": "server.js",
   "scripts": {
