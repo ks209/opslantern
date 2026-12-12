@@ -23,16 +23,45 @@ payments-service is DOWN (Health endpoint reports DOWN) (deployed v2.4.0 1m befo
 
 ## Try it in one minute
 
-You need Node.js 18 or newer. You don't need any Spring services.
+You don't need any Spring services. Pick whichever way suits you.
+
+### Without Node.js: download one file
+
+| Your computer | Download |
+|---|---|
+| Windows 10 or 11 (64-bit) | [OpsLantern-windows.cmd](https://github.com/ks209/opslantern/releases/latest/download/OpsLantern-windows.cmd) |
+| Mac with Apple silicon | [OpsLantern-mac-apple-silicon.command](https://github.com/ks209/opslantern/releases/latest/download/OpsLantern-mac-apple-silicon.command) |
+| Mac with Intel | [OpsLantern-mac-intel.command](https://github.com/ks209/opslantern/releases/latest/download/OpsLantern-mac-intel.command) |
+| Linux (x64) | [OpsLantern-linux-x64.sh](https://github.com/ks209/opslantern/releases/latest/download/OpsLantern-linux-x64.sh) |
+| Linux (ARM64) | [OpsLantern-linux-arm64.sh](https://github.com/ks209/opslantern/releases/latest/download/OpsLantern-linux-arm64.sh) |
+
+1. Move the file into a folder of its own. Your settings and data are kept next to it.
+2. Start it:
+   - **Windows:** double-click it. The file is not signed, so if SmartScreen
+     appears, choose **More info**, then **Run anyway**.
+   - **macOS and Linux:** open a terminal in that folder and run it with `sh`,
+     for example `sh OpsLantern-linux-x64.sh`.
+3. Type `1` for the demo, or `2` to monitor your own services.
+
+Node.js is packed inside, so nothing gets installed
+([details and uninstalling](docs/deployment.md#single-file-builds)).
+
+### Without Node.js: Docker
 
 ```bash
+docker run --rm -it -p 3100:3100 node:22 sh -c "git clone --depth 1 https://github.com/ks209/opslantern && cd opslantern && npm ci && npm run demo"
+```
+
+### With Node.js 18 or newer
+
+```bash
+git clone https://github.com/ks209/opslantern
+cd opslantern
 npm install
 npm run demo
 ```
 
-**No Node.js?** Use the single-file build for Windows, macOS or Linux. It has
-everything inside and asks whether you want the demo or your own services
-([how it works](docs/deployment.md#single-file-builds)).
+### What you will see
 
 Open <http://localhost:3100> and sign in with `demo` / `demo`. You get twelve
 invented services with a month of history. After 45 seconds an incident plays
@@ -113,7 +142,11 @@ management:
         http.server.requests: 0.95, 0.99   # enables P95/P99
 ```
 
-Then choose a password and start:
+**Without Node.js,** start the downloaded file and type `2`. It asks for a
+password, then runs on <http://localhost:3000>. For a server, see
+[running with Docker](docs/deployment.md#running-with-docker).
+
+**With Node.js,** choose a password and start:
 
 ```bash
 npm run setup      # asks for a password, writes .env

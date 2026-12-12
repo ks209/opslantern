@@ -4,8 +4,10 @@
 
 ## Single-file builds
 
-`npm run build:portable` writes one file per platform to `dist/`. Each runs
-with nothing installed: Node.js and the app are packed inside.
+One file per platform that runs with nothing installed: Node.js and the app are
+packed inside. Download them from the
+[latest release](https://github.com/ks209/opslantern/releases/latest), or build
+them yourself into `dist/` with `npm run build:portable`.
 
 | Target | File |
 |---|---|
@@ -35,8 +37,12 @@ Put the file in a folder of its own and run it:
 ./OpsLantern-linux-x64.sh check                         # test the file without starting anything
 ```
 
-On macOS and Linux, a downloaded file may need `chmod +x` first. The files are
-not signed, so Windows and macOS may warn about an unknown publisher.
+On macOS and Linux, run `chmod +x` on a downloaded file first, or start it with
+`sh`. The files are not signed, so Windows and macOS may warn about an unknown
+publisher. Each release has a `SHA256SUMS.txt` to check downloads against.
+
+Pushing a tag such as `v1.0.0` builds and publishes a release
+(`.github/workflows/release.yml`).
 
 The build copies a fixed list of files, so your own `.env`, `services.json`,
 `probes.json` and database are never included. To uninstall, delete the file

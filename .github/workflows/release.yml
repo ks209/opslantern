@@ -1,0 +1,31 @@
+# Push a tag such as v1.0.0 to build the single-file downloads and publish them.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+      - run: npm test
+      - run: npm run build:portable
+      - name: Check that the Linux file runs
+        run: sh dist/OpsLantern-linux-x64.sh check
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          sha256sum OpsLantern-* > SHA256SUMS.txt
+          gh release create "$TAG" OpsLantern-* SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "OpsLantern $TAG" --generate-notes
