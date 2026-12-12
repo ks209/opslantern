@@ -71,6 +71,7 @@ test('the single-file build cannot ship secrets or live config', () => {
   assert.ok(!SKIP.test('C:\\x\\node_modules\\better-sqlite3\\lib'));
   assert.ok(SKIP.test('/x/node_modules/better-sqlite3/build'));
   assert.ok(SKIP.test('C:\\x\\node_modules\\better-sqlite3\\deps'));
+  assert.ok(SKIP.test('/x/node_modules/.bin/semver'), 'symlinks break unpacking on Windows');
   for (const header of [windowsHeader, unixHeader]) {
     assert.equal(header('abc', 0, 'Linux x86_64').length, header('abc', 12345678, 'Linux x86_64').length);
   }

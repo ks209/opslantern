@@ -40,8 +40,11 @@ const INCLUDE = [
   'probes.example.json', '.env.example', 'README.md', 'LICENSE', 'docs', 'src', 'public', 'scripts', 'node_modules',
 ];
 
-/** better-sqlite3's C sources and this machine's binary; the target's own is added later. */
-const SKIP = /[\\/]better-sqlite3[\\/](deps|src|build)([\\/]|$)/;
+/**
+ * better-sqlite3's C sources and this machine's binary (the target's own is added
+ * later), and npm's .bin folder: symlinks on Linux and macOS, which Windows cannot unpack.
+ */
+const SKIP = /[\\/](better-sqlite3[\\/](deps|src|build)|node_modules[\\/]\.bin)([\\/]|$)/;
 
 const OFFSET_DIGITS = 8;
 
