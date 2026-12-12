@@ -15,9 +15,7 @@
   <img src="https://img.shields.io/badge/build_step-none-4c8dff" alt="No build step">
 </p>
 
-<!-- Record `npm run demo`, save it as docs/demo.gif, then uncomment:
-<p align="center"><img src="docs/demo.gif" width="900" alt="A bad deploy raising alerts, then a rollback clearing them"></p>
--->
+<p align="center"><img src="docs/demo.gif" width="900" alt="Errors rise after a deploy, and the alerts name that deploy"></p>
 
 ```
 payments-service is DOWN (Health endpoint reports DOWN) (deployed v2.4.0 1m before)
