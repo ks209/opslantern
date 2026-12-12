@@ -563,6 +563,77 @@ digestBtn.addEventListener('click', async () => {
    Boot
    ========================================================================== */
 
+/* ----------------------------------------------------------------------------
+   Notifications - the Google Chat webhook. The server never sends the link
+   back, so the field is always empty and "empty" means "keep the current one".
+   Loaded once, not on a timer, so a refresh cannot wipe what is being typed.
+   ------------------------------------------------------------------------- */
+
+const notifyForm = document.getElementById('notify-form');
+const notifyResult = document.getElementById('notify-result');
+const notifyUrl = () => notifyForm.elements.url.value.trim();
+
+function renderNotifications(state) {
+  const digest = state.digestTime ? ` The daily digest goes there at ${state.digestTime}.` : '';
+  document.getElementById('notify-status').textContent = state.configured
+    ? `On. Alerts go to ${state.target}${state.source === 'env' ? ', set in .env' : ''}.${digest}`
+    : 'Off. Alerts are only shown here until you add a webhook.';
+  notifyForm.elements.url.value = '';
+  notifyForm.elements.url.placeholder = state.configured ? 'saved, paste a new link to replace it' : 'https://chat.googleapis.com/v1/spaces/…';
+  for (const box of notifyForm.querySelectorAll('[name="severities"]')) box.checked = state.severities.includes(box.value);
+  const remove = document.getElementById('notify-remove');
+  remove.hidden = !state.saved;
+  remove.dataset.fallback = state.envConfigured ? '1' : '';
+}
+
+/** Run one request with the buttons disabled; show its error inside the form. */
+async function notifyAction(run) {
+  const buttons = notifyForm.querySelectorAll('button');
+  buttons.forEach((b) => { b.disabled = true; });
+  notifyResult.innerHTML = '';
+  try {
+    await run();
+  } catch (err) {
+    notifyResult.innerHTML = `<div class="form-error" role="alert">${escapeHtml(err.message)}</div>`;
+  } finally {
+    buttons.forEach((b) => { b.disabled = false; });
+  }
+}
+
+notifyForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  notifyAction(async () => {
+    const severities = [...notifyForm.querySelectorAll('[name="severities"]:checked')].map((box) => box.value);
+    renderNotifications(await api('/api/notifications', { method: 'PUT', body: { url: notifyUrl(), severities } }));
+    toast('Notification settings saved');
+    loadActivity().catch(() => {});
+  });
+});
+
+document.getElementById('notify-test').addEventListener('click', () => notifyAction(async () => {
+  await api('/api/notifications/test', { method: 'POST', body: { url: notifyUrl() } });
+  toast(notifyUrl() ? 'Test message sent. Save to start using this webhook' : 'Test message sent');
+}));
+
+document.getElementById('notify-remove').addEventListener('click', async (event) => {
+  const ok = await confirmDialog({
+    title: 'Remove these settings?',
+    body: event.target.dataset.fallback
+      ? 'The webhook and severities from .env will be used again.'
+      : 'Alerts will no longer be sent to Google Chat.',
+    confirmLabel: 'Remove',
+    danger: true,
+  });
+  if (!ok) return;
+  notifyAction(async () => {
+    renderNotifications(await api('/api/notifications', { method: 'DELETE' }));
+    toast('Notification settings removed');
+    loadActivity().catch(() => {});
+  });
+});
+
+notifyAction(async () => renderNotifications(await api('/api/notifications')));
+
 initTabs('alertsTab');
 
 makeSortable(document.getElementById('history-table'));

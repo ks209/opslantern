@@ -97,6 +97,9 @@ router.use(auth.requireAuth);
 /* Services and probes as configuration (the Endpoints page). */
 router.use('/config', require('./config'));
 
+/* The Google Chat webhook (Alerts page, Notifications tab). */
+router.use('/notifications', require('./notifications'));
+
 /* ------------------------------------------------------------------ */
 /* Services                                                            */
 /* ------------------------------------------------------------------ */

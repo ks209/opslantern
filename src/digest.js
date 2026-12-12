@@ -3,7 +3,7 @@
 /**
  * Daily ops digest -> Google Chat.
  *
- * When DIGEST_TIME (HH:MM, server-local time) and GCHAT_WEBHOOK_URL are both
+ * When DIGEST_TIME (HH:MM, server-local time) and a Google Chat webhook are both
  * set, one summary message is posted per day: fleet status, services that are
  * currently down/degraded, the last 24h of alerts, and the busiest services.
  *
@@ -215,7 +215,9 @@ function scheduleNext() {
   const delay = msUntil(config.digestTime);
   timer = setTimeout(async () => {
     try {
-      await sendNow();
+      // Checked here, not at boot: the webhook can be added while running.
+      if (notifier.isConfigured()) await sendNow();
+      else logger.warn('Daily digest skipped: no Google Chat webhook is configured');
     } catch (err) {
       logger.error('Daily digest failed:', err.message);
     }
@@ -226,10 +228,6 @@ function scheduleNext() {
 
 function start() {
   if (!config.digestTime) return;
-  if (!notifier.isConfigured()) {
-    logger.warn('DIGEST_TIME is set but GCHAT_WEBHOOK_URL is not - daily digest disabled');
-    return;
-  }
   logger.info(`Daily digest scheduled for ${config.digestTime} (server time)`);
   scheduleNext();
 }

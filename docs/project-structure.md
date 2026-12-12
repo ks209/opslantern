@@ -26,6 +26,8 @@
 │   ├── domainMonitor.js    # Domain registration expiry over RDAP
 │   ├── healthComponents.js # Per-dependency health from /actuator/health
 │   ├── expiry.js           # Certificates + domains in one urgency list
+│   ├── notifier.js         # Sends alerts to Google Chat
+│   ├── webhook.js          # Webhook validation, masking, error texts - pure
 │   ├── mutes.js            # Notification mute windows (Chat stays quiet), scheduled windows
 │   ├── scope.js            # Mute scope grammar (*, service, group:x, id) - pure
 │   ├── hostnames.js        # slugify, registrable domain, default group - pure
@@ -39,7 +41,8 @@
 │   ├── chat/router.js      # POST /chat endpoint
 │   ├── auth.js             # bcrypt login, session guard, rate limiting
 │   ├── routes/api.js       # All /api endpoints
-│   └── routes/config.js    # /api/config: the Endpoints page
+│   ├── routes/config.js    # /api/config: the Endpoints page
+│   └── routes/notifications.js # /api/notifications: the Google Chat webhook
 ├── public/                 # Static frontend (plain HTML/CSS/JS)
 │   ├── *.html              # login, overview, service, traffic, schedulers,
 │   │                       # loggers, deployments, alerts, slo, endpoints, tv (wall mode)

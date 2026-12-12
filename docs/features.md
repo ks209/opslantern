@@ -13,7 +13,7 @@
 | **Loggers** | Browse/search all loggers, change levels (OFF…TRACE) at runtime via `/actuator/loggers`. |
 | **Deployments** | Version, git commit, build time, environment, active profiles from `/actuator/info`, plus a history of **detected restarts and deploys** (a JVM start with a new build = deploy). The same events are drawn as dashed lines on charts and named in alerts that open soon after. |
 | **Endpoints** | Add, edit, test and remove monitored services and probes, with no restart. **Test** tries the URL first and says which Actuator endpoints are missing and how to expose them. Changes are written to `services.json` / `probes.json` and recorded in the audit log. |
-| **Alerts** | Rule-based alerts covering status, heap, CPU, **disk**, error rate, threads, **DB pool (pending/usage)**, GC overhead, log-error spikes, slow responses, and restart detection. Rules are **editable from the UI** (no restart), active / resolved / full history persisted in **SQLite**, and open/resolve events can be **pushed to Google Chat**. |
+| **Alerts** | Rule-based alerts covering status, heap, CPU, **disk**, error rate, threads, **DB pool (pending/usage)**, GC overhead, log-error spikes, slow responses, and restart detection. Rules are **editable from the UI** (no restart), active / resolved / full history persisted in **SQLite**, and open/resolve events can be **pushed to Google Chat**; the webhook is added and tested on the same page. |
 | **TV Mode** | Full-screen wall-display view: big status tiles for every service (problems first), summary chips, live clock, and a scrolling **active-alert ticker**. Forced dark theme, fullscreen button, auto-refresh. |
 
 Services get **stable, visually distinct colors** across all charts: the first

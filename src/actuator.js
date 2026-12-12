@@ -88,7 +88,8 @@ async function fetchJson(url, opts = {}) {
 
     if (attempt < retries) {
       const backoff = 300 * Math.pow(3, attempt); // 300ms, 900ms, 2700ms, ...
-      logger.debug(`Retry ${attempt + 1}/${retries} for ${url} in ${backoff}ms (${lastErr.message})`);
+      // No query string, here or via the message: a webhook's holds its token.
+      logger.debug(`Retry ${attempt + 1}/${retries} for ${url.split('?')[0]} in ${backoff}ms (${lastErr.status ? `HTTP ${lastErr.status}` : lastErr.name})`);
       await sleep(backoff);
     }
   }

@@ -93,7 +93,16 @@ Severities: `critical`, `serious`, `warning`.
 ## Google Chat notifications (optional)
 
 Create an incoming webhook in your Chat space (**Apps & integrations →
-Webhooks**) and set it in `.env`:
+Webhooks**), then paste it on the **Alerts** page under **Notifications**. You
+can send a test message first and choose which severities are sent. Changes
+apply without a restart.
+
+The link is a credential, so it is never shown again after saving, and the
+audit log only records the first characters of the space id. It is stored in
+the SQLite database: protect `data/` and its backups as you would `.env`.
+
+Setting it in `.env` also works. The Alerts page wins when both are set, and
+**Remove** there goes back to `.env`:
 
 ```bash
 GCHAT_WEBHOOK_URL=https://chat.googleapis.com/v1/spaces/XXXX/messages?key=...&token=...

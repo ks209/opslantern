@@ -34,6 +34,7 @@
             <button class="tab" data-tab="ops" role="tab" type="button">
               Mutes &amp; Activity <span class="tab-count" id="mute-count">0</span>
             </button>
+            <button class="tab" data-tab="notify" role="tab" type="button">Notifications</button>
           </div>
 
           <!-- Active ------------------------------------------------------ -->
@@ -93,8 +94,8 @@
               </div>
               <div class="table-note">
                 Changes apply on the next poll (~30s) — no restart needed. Disabling or deleting a rule
-                resolves its active alerts. Open/resolve events are pushed to Google Chat when
-                GCHAT_WEBHOOK_URL is set in .env. SSL, probe, domain and dependency rules are evaluated
+                resolves its active alerts. Open/resolve events are pushed to Google Chat once
+                a webhook is set under Notifications. SSL, probe, domain and dependency rules are evaluated
                 per host / probe / domain / component rather than per service.
               </div>
             </div>
@@ -145,10 +146,39 @@
                   </table>
                 </div>
                 <div class="table-note">
-                  Logger changes, acknowledgements and mutes — from the web UI and from Google Chat.
+                  Logger, notification and endpoint changes, acknowledgements and mutes — from the web UI and from Google Chat.
                 </div>
               </div>
             </section>
+          </section>
+
+          <!-- Notifications ----------------------------------------------- -->
+          <section class="tab-panel" data-panel="notify" hidden>
+            <form class="card" id="notify-form" style="max-width:680px" novalidate autocomplete="off">
+              <h3>Google Chat</h3>
+              <p id="notify-status" style="color:var(--text-2)" aria-live="polite"></p>
+              <label class="form-field">
+                <span>Webhook link</span>
+                <input class="input mono" name="url" type="password" autocomplete="new-password" spellcheck="false">
+                <small>In Google Chat, open the space, then Apps &amp; integrations, Webhooks, Add webhook, and copy the link.
+                  Anyone with this link can post to the space, so it is never shown again after saving.</small>
+              </label>
+              <div class="form-field">
+                <span id="notify-sev-label">Send alerts that are</span>
+                <div role="group" aria-labelledby="notify-sev-label" style="display:flex;gap:var(--sp-4);flex-wrap:wrap">
+                  <label><input type="checkbox" name="severities" value="critical"> Critical</label>
+                  <label><input type="checkbox" name="severities" value="serious"> Serious</label>
+                  <label><input type="checkbox" name="severities" value="warning"> Warning</label>
+                </div>
+              </div>
+              <div id="notify-result" aria-live="polite"></div>
+              <div class="modal-actions">
+                <button class="btn" id="notify-test" type="button">Send test message</button>
+                <span style="flex:1"></span>
+                <button class="btn" id="notify-remove" type="button" hidden>Remove</button>
+                <button class="btn btn-primary" type="submit">Save</button>
+              </div>
+            </form>
           </section>
         </div>
       </main>

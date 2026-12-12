@@ -118,6 +118,12 @@ db.exec(`
   );
   CREATE INDEX IF NOT EXISTS idx_audit_at ON audit(at);
 
+  -- Settings made in the UI. May hold secrets (the Chat webhook): never log values.
+  CREATE TABLE IF NOT EXISTS settings (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS service_events (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     service_id   TEXT NOT NULL,
@@ -239,6 +245,11 @@ const stmts = {
   deleteMute: db.prepare(`DELETE FROM mutes WHERE id = ?`),
   deleteMutesByScope: db.prepare(`DELETE FROM mutes WHERE scope = ?`),
   pruneMutes: db.prepare(`DELETE FROM mutes WHERE until <= ?`),
+
+  /* settings */
+  getSetting: db.prepare(`SELECT value FROM settings WHERE key = ?`),
+  setSetting: db.prepare(`INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`),
+  deleteSetting: db.prepare(`DELETE FROM settings WHERE key = ?`),
 
   /* audit */
   insertAudit: db.prepare(
@@ -418,6 +429,20 @@ function pruneExpiredMutes() {
 /* ---------------- audit trail --------------------------------------- */
 
 /** Record who did what. Never throws - an audit failure must not break a request. */
+/** A JSON value saved from the UI, or null. */
+function getSetting(key) {
+  const row = stmts.getSetting.get(key);
+  return row ? JSON.parse(row.value) : null;
+}
+
+function setSetting(key, value) {
+  stmts.setSetting.run(key, JSON.stringify(value));
+}
+
+function deleteSetting(key) {
+  stmts.deleteSetting.run(key);
+}
+
 function insertAudit({ actor, source, action, target, detail }) {
   try {
     stmts.insertAudit.run({
@@ -683,6 +708,9 @@ module.exports = {
   deleteMute,
   deleteMutesByScope,
   pruneExpiredMutes,
+  getSetting,
+  setSetting,
+  deleteSetting,
   insertAudit,
   listAudit,
   pruneAuditOlderThan,

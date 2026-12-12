@@ -37,6 +37,10 @@
 | DELETE | `/api/config/services/:id` | Stop monitoring a service (resolves its active alerts) |
 | POST | `/api/config/probes` | Add a probe `{ name, url, method?, expectStatus?, expectBody?, service? }` |
 | PUT / DELETE | `/api/config/probes/:id` | Update / remove a probe |
+| GET | `/api/notifications` | Whether Google Chat is set up and for which severities; never the webhook itself |
+| PUT | `/api/notifications` | `{ url?, severities }`; without `url` the current webhook is kept |
+| POST | `/api/notifications/test` | Send a test message to `{ url }` or the current webhook |
+| DELETE | `/api/notifications` | Forget the saved settings and fall back to `.env` |
 | GET | `/api/audit` | Who changed what, from the web UI or Chat |
 | POST | `/chat` | Google Chat app endpoint (JWT-verified, not session-based) |
 | GET | `/api/alerts` | Active / resolved / history + configured rules |
