@@ -99,6 +99,21 @@ on the services themselves beyond exposing Actuator.
 
 [Every page in detail →](docs/features.md)
 
+## How it compares
+
+| | OpsLantern | Spring Boot Admin | Prometheus + Grafana |
+|---|---|---|---|
+| Changes to your services | Expose Actuator | Add the client library, or use service discovery | Add the Prometheus registry |
+| What you run | One file, or one Node process with SQLite | A Spring Boot app you build and deploy | Prometheus, Grafana and Alertmanager |
+| Alerts name the deploy before them | Yes, detected by itself | No | Only if you build it |
+| SLOs and error budgets | Built in | No | With extra rules and dashboards |
+| Log levels on a running service | Yes, audited, from the page or Google Chat | Yes | No |
+| Scale | One instance, dozens of services | Large fleets | Very large fleets |
+
+Pick Prometheus and Grafana if you need long-term metrics at scale or already run
+them. OpsLantern is for teams who want answers about a Spring Boot fleet in
+minutes, with nothing new to operate.
+
 ## How it works
 
 ```mermaid
@@ -163,6 +178,18 @@ Anything a service doesn't expose simply shows as "—".
 > services and shows JVM internals. Put it behind a VPN. Only `/chat` is meant
 > to be reachable from outside, and it accepts only requests signed by Google.
 
+## Roadmap
+
+Ideas that are next, and good places to help:
+
+- Slack and Microsoft Teams alerts, next to Google Chat
+- Finding services through Eureka or Kubernetes instead of listing them
+- Exporting SLO reports as CSV
+
+Have another idea? [Open an issue](https://github.com/ks209/opslantern/issues/new).
+Pull requests are welcome; look for issues labelled
+[good first issue](https://github.com/ks209/opslantern/labels/good%20first%20issue).
+
 ## Documentation
 
 - [Configuration](docs/configuration.md): services, alert rules, probes, certificates, SLOs
@@ -176,3 +203,6 @@ Run the tests with `npm test`.
 ## Licence
 
 [MIT](LICENSE)
+
+If OpsLantern saves you a search through deploy logs during an incident, a ⭐
+helps other Spring Boot teams find it.
